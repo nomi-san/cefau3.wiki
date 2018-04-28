@@ -7,7 +7,7 @@ Cefau3 - Chromium Embedded Frame for AutoIt3
 ## Documents
 - [**For AutoIt**]()
 	- [Event]()
-	- [Browser]()
+	- [Browser](https://github.com/wy3/cefau3/wiki/Browser)
 	- [Frame](https://github.com/wy3/cefau3/wiki/Frame)
 	- Menu
 	- Drag
