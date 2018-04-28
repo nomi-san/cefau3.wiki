@@ -1,5 +1,39 @@
 ## JavaScript
 
+### Variable
+
+|Type|Sign| Description|
+|:-----:|:-----:|:-----|
+|**int**|`<int>` |Integer number.
+|**uint**|`<uint>`|Unsigned integer number.
+|**string**|`<string>`| String (utf-16, included unicode & ANSI).
+|**float**|`<float>`|Real number.
+|**handle**|`<handle>`| Handle of window or control (can use `uint`).
+|**undefined**|`<undefined>`| Undefined (for pass parameter).
+|**null**|`<null>`| Null value.
+|**object**|`{<int>, <int>}`|Object, with multiple property and method.
+
+### Function
+- **Form**
+	```js
+	FuncName(<string> foo, <int> bar = 5, [<uint> opt]) => {<string> name, <uint> age}
+	```
+- **Usage**
+	```js
+	var val;
+	val = FuncName("abc", -10, 2);
+	val = FuncName("def", 5); // pass third parameter.
+	alert(val.name + " " + val.age);
+	```
+
+|Sign|Description
+|:-----:|:-----
+|**FuncName**| **Name** of function.
+|**`<string> foo`**| **First parameter**, type is **string**.
+|**`<int> bar = 5`**| **Second parameter**, type is **integer**; if not use this, **value must be 5** (not pass it).
+|**`[<uint> opt]`**| **Third parameter**, type is unsigned integer; it's **optional**, if pass it, value will be **undefined**.
+|=> **`{<string> name, <uint> age}`**| Function return **object** value, with two properties, **name** is **string** and **age** is **integer**.
+
 ### app object
 - Use for current frame.
 - Method lists:
@@ -77,6 +111,81 @@
 	```js
 	main.MsgBox("Hello", "I'm messagebox from MsgBox function.");
 	```
+
+
+### Call AutoIt function
+
+**Usage:**
+```js
+Call(pointer_func, [param]) -> <void>
+<- pointer_func: pointer to AutoIt function, type is <uint>.
+<- param: optional, can pass it, type is <number> or <string>;
+you can use <struct>, by put pointer.
+```
+**Exapmle 1:**
+- AutoIt
+
+	```autoit
+	$Cef = ...
+	; Register Callback function, no return, no param.
+	Local $hCbf = DllCallbackRegister("Test", "none", "")
+	; Get function pointer.
+	Local $pCbf = DllCallbackGetPtr($hCbf)
+	; Declare JavaScript code and execute.
+	Local $JsCode = "main.Call(" & $pCbf & ");"
+	Cef_ExecuteJs($Cef, $JsCode)
+
+	Volatile Func Test()
+		MsgBox(0, "Hello", "This function called from Js!")
+	EndFunc
+	; If not use "Volatile", program can problem
+	```
+**Example 2:**
+- AutoIt
+	```autoit
+	; Declare JavaScript variable and set pointer value to it.
+	...
+	; Register Callback function, param will pass int value.
+	Local $hCbf = DllCallbackRegister("Test", "none", "int")
+	Local $pCbf = DllCallbackGetPtr($hCbf)
+	Local $JsCode = "var pointer = " & $pCbf & ";"
+	Cef_ExecuteJs($Cef, $JsCode)
+	
+	Volatile Func Test($int_param) ; -> param int
+	...
+	```
+- JavaScript
+	```js
+	// Call this function by pointer variable, it was decalred in AutoIt.
+	main.Call(pointer, 5) // <- one param, value is 5.
+	```
+**Example 3:**
+- AutoIt
+	```autoit
+	; Some type for struct.
+	Global $tagMyType = "int foo;double pi"
+	
+	Local $My = DllStructCreate($tagMyType)
+	$My.foo = 5
+	$My.pi = 3.14
+	
+	; Get struct pointer.
+	Local $pMy = DllStructGetPtr($My)
+	
+	; Param is pointer
+	Local $hCbf = DllCallbackRegister("Test", "none", "ptr")
+	Local $pCbf = DllCallbackGetPtr($hCbf)
+	Local $JsCode = "main.Call(" & $pCbf & ", " & $pMy & ");"
+	Cef_ExecuteJs($Cef, $JsCode)
+
+	Volatile Func Test($ptr)
+		; Create struct and fill it from pointer.
+		Local $My = DllStructCreate($tagMyType, $ptr)
+		ConsoleWrite(@CLRF & $My.foo) ; -> 5
+		ConsoleWrite(@CLRF & $My.pi) ; -> 3.14
+	EndFunc
+	```
+
 ### au3 object
 - Like AutoIt3 function (some different =]]).
 - Method list:
