@@ -1,27 +1,18 @@
-CefApp
+CefApp `<CefApp>`
 ===
-
-- type: `<CefApp>`
 
 Properties
 ---
-### __ptr
-- type: <uint>
+#### __ptr `<uint>`
 
-### __type
-- type: <str>
+#### __type `<str>`
 
-#### OnBeforeCommandLineProcessing
-- type: `<func>() todo`
+#### OnBeforeCommandLineProcessing `<func>() todo`
 
-#### OnRegisterCustomSchemes
-- type: `<func>() todo`
+#### OnRegisterCustomSchemes `<func>() todo`
 
-#### GetResourceBundleHandler
-- type: `<func>() -> <CefResourceBundleHandler*>`
+#### GetResourceBundleHandler `<func>() -> <CefResourceBundleHandler*>`
 
-#### GetBrowserProcessHandler
-- type: `<func>() -> <CefBrowserProcessHandler*>`
+#### GetBrowserProcessHandler `<func>() -> <CefBrowserProcessHandler*>`
 
-#### GetRenderProcessHandler
-- type: `<func>() -> <CefRenderProcessHandler*>`
+#### GetRenderProcessHandler `<func>() -> <CefRenderProcessHandler*>`
